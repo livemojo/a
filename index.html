@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Premium Poker Otağı — Azərbaycan</title>
+<meta name="description" content="Premium Poker Otağı для игроков в Лучшем покерном клубе Европы. Telegram vasitəsilə 1 dəqiqəyə başla.">
+<meta property="og:title" content="Premium Poker Otağı — Azərbaycan">
+<meta property="og:description" content="Avropanın ən yaxşı poker klubunda poker oynayın. Telegram vasitəsilə 1 dəqiqəyə başlayın.">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1399310622039113');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1399310622039113&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  /* ─────────────────────────────────────────
+     Tokens — Poker palette
+     ───────────────────────────────────────── */
+  :root {
+    --felt: #0a3829;
+    --felt-deep: #061f17;
+    --felt-glow: #0f4b36;
+    --felt-shadow: #04150f;
+    --cream: #efe5c8;
+    --cream-warm: #f4ebd2;
+    --cream-soft: rgba(239, 229, 200, 0.72);
+    --cream-muted: rgba(239, 229, 200, 0.48);
+    --gold: #d4a951;
+    --gold-deep: #a8843e;
+    --gold-bright: #e3bb62;
+    --gold-glow: rgba(212, 169, 81, 0.22);
+    --card-red: #c8334e;
+    --card-red-deep: #9c2438;
+    --card-red-bright: #d94862;
+    --card-black: #0e0e10;
+    --hairline: rgba(239, 229, 200, 0.14);
+    --hairline-soft: rgba(239, 229, 200, 0.08);
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  /* ─────────────────────────────────────────
+     Reset & base
+     ───────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--cream);
+    background: var(--felt);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 30% 25%, var(--felt-glow), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 80% 90%, var(--felt-shadow), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+  }
+
+  ::selection { background: var(--card-red); color: var(--cream); }
+
+  /* Felt fabric texture */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.2;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='5'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Vignette to suggest table edges */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 120% at 50% 50%, transparent 50%, rgba(4, 21, 15, 0.5) 100%);
+  }
+
+  /* ─────────────────────────────────────────
+     Top bar
+     ───────────────────────────────────────── */
+  .top {
+    position: relative;
+    z-index: 10;
+    padding: clamp(18px, 2.4vw, 26px) var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .top-left { display: flex; align-items: center; gap: 14px; }
+
+  .emblem {
+    width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .emblem svg { width: 100%; height: 100%; fill: currentColor; }
+
+  .brand {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--cream-soft);
+  }
+
+  .region {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--cream-muted);
+  }
+  .region::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  /* ─────────────────────────────────────────
+     Hero
+     ───────────────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: clamp(72px, 11vw, 132px) var(--gutter) clamp(80px, 12vw, 120px);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(40px, 6vw, 100px);
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .hero-content { max-width: 720px; min-width: 0; }
+
+  /* Mobile: content first, then card below as accent */
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: clamp(32px, 5vw, 48px);
+    }
+    .hero-content { max-width: 100%; order: 1; }
+    .hero-visual {
+      order: 2;
+      justify-self: flex-start;
+      width: 150px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 8px 20px 8px 16px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: rgba(6, 31, 23, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    margin-bottom: clamp(36px, 5.5vw, 52px);
+    animation: fadeUp 1s 0.1s ease-out backwards;
+  }
+  .eyebrow-mark { color: var(--gold); width: 12px; height: 12px; display: inline-flex; }
+  .eyebrow-mark svg { width: 100%; height: 100%; fill: currentColor; }
+  .eyebrow-text {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--cream-soft); font-weight: 500;
+  }
+
+  .title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: clamp(36px, 5vw, 52px);
+    animation: fadeUp 1.1s 0.22s ease-out backwards;
+  }
+  .title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--card-red);
+  }
+
+  .divider {
+    width: 64px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 32px;
+    transform-origin: left;
+    animation: scaleX 0.9s 0.5s ease-out backwards;
+  }
+
+  @keyframes scaleX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .lede {
+    font-size: clamp(16px, 1.55vw, 19px);
+    line-height: 1.62;
+    color: var(--cream-soft);
+    max-width: 600px;
+    margin-bottom: clamp(40px, 5.5vw, 56px);
+    animation: fadeUp 1.1s 0.6s ease-out backwards;
+  }
+  .lede b { color: var(--cream); font-weight: 700; }
+
+  .cta-area {
+    display: flex; flex-direction: column; gap: 22px; align-items: flex-start;
+    animation: fadeUp 1.1s 0.78s ease-out backwards;
+  }
+
+  /* ─────────────────────────────────────────
+     CTA — cream button like a card on felt
+     ───────────────────────────────────────── */
+  .cta {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 30px 18px 22px;
+    background: var(--cream);
+    color: var(--felt-deep);
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.45s ease,
+                background-color 0.3s ease;
+    box-shadow:
+      0 14px 32px -10px rgba(0, 0, 0, 0.6),
+      0 0 0 1px var(--gold-glow),
+      0 1px 0 rgba(255, 255, 255, 0.4) inset,
+      0 -1px 0 rgba(0, 0, 0, 0.06) inset;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+    transform: translateX(-110%);
+    transition: transform 0.85s ease;
+    pointer-events: none;
+  }
+
+  .cta:hover {
+    transform: translateY(-3px);
+    background: var(--cream-warm);
+    box-shadow:
+      0 24px 48px -12px rgba(0, 0, 0, 0.7),
+      0 0 0 1px var(--gold),
+      0 1px 0 rgba(255, 255, 255, 0.4) inset,
+      0 -1px 0 rgba(0, 0, 0, 0.06) inset;
+  }
+  .cta:hover::before { transform: translateX(110%); }
+  .cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .cta:active { transform: translateY(-1px); }
+
+  .cta-icon { display: inline-flex; align-items: center; flex-shrink: 0; }
+  .cta-icon svg { width: 20px; height: 20px; fill: var(--felt-deep); }
+
+  .cta-arrow {
+    margin-left: 2px;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-size: 18px; line-height: 1;
+  }
+  .cta:hover .cta-arrow { transform: translateX(5px); }
+
+  /* Live note with chip */
+  .cta-note {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cream-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .chip-indicator {
+    position: relative;
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+  }
+  .chip-indicator svg {
+    width: 100%; height: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .chip-indicator::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--card-red);
+    animation: chipPulse 2.4s ease-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes chipPulse {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+
+  /* ─────────────────────────────────────────
+     Hero visual — Ace of Spades card
+     ───────────────────────────────────────── */
+  .hero-visual {
+    position: relative;
+    width: clamp(180px, 20vw, 240px);
+    aspect-ratio: 5 / 7;
+    animation: cardEnter 1.2s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(24px) rotate(-9deg); }
+    to { opacity: 1; transform: translateY(0) rotate(-4deg); }
+  }
+
+  .hero-visual { transform: rotate(-4deg); }
+
+  .ace-card {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55))
+            drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hero-visual:hover .ace-card {
+    transform: translateY(-6px) rotate(2deg);
+  }
+
+  /* Subtle gleam animation on card */
+  .card-gleam {
+    animation: gleam 8s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes gleam {
+    0%, 90%, 100% { opacity: 0; }
+    93% { opacity: 0.4; }
+    97% { opacity: 0; }
+  }
+
+  /* ─────────────────────────────────────────
+     Suit ornament divider
+     ───────────────────────────────────────── */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px;
+    padding: clamp(28px, 5vw, 48px) var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+  .ornament-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--hairline) 40%, var(--hairline) 60%, transparent);
+    max-width: 240px;
+  }
+  .suit-row {
+    display: inline-flex; align-items: center; gap: 16px;
+  }
+  .suit-icon {
+    width: 16px; height: 16px;
+    display: inline-flex;
+  }
+  .suit-icon svg {
+    width: 100%; height: 100%;
+    fill: currentColor;
+  }
+  .suit-spade, .suit-club { color: var(--gold); }
+  .suit-heart, .suit-diamond { color: var(--card-red); }
+
+  /* ─────────────────────────────────────────
+     Quote section
+     ───────────────────────────────────────── */
+  .quote-section {
+    position: relative;
+    padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(80px, 10vw, 120px);
+    z-index: 2;
+  }
+  .quote-inner {
+    max-width: 820px; margin: 0 auto; text-align: center;
+  }
+  .quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(24px, 3.4vw, 42px);
+    line-height: 1.32;
+    color: var(--cream);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    margin-bottom: 48px;
+    font-feature-settings: "kern", "liga";
+  }
+  .quote-mark {
+    font-family: var(--serif);
+    font-style: italic; font-weight: 500;
+    color: var(--card-red);
+    font-size: 1.4em;
+    line-height: 0.85;
+    vertical-align: -0.12em;
+    margin: 0 0.04em;
+  }
+
+  /* ─────────────────────────────────────────
+     Footer
+     ───────────────────────────────────────── */
+  .bottom {
+    padding: 32px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    border-top: 1px solid var(--hairline);
+  }
+  .bottom-brand {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--cream-muted); font-weight: 500;
+  }
+  .emblem-sm {
+    color: var(--gold); width: 14px; height: 14px; display: inline-flex;
+  }
+  .emblem-sm svg { width: 100%; height: 100%; fill: currentColor; }
+  .bottom-region {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cream-muted);
+  }
+
+  /* ─────────────────────────────────────────
+     Motion
+     ───────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .hero-visual { transform: rotate(-4deg); }
+  }
+
+  /* ─────────────────────────────────────────
+     Responsive — mobile adaptations
+     ───────────────────────────────────────── */
+  @media (max-width: 720px) {
+    .top { padding: 14px 20px; }
+    .brand { font-size: 10px; letter-spacing: 0.22em; }
+    .region { font-size: 10px; }
+
+    .hero {
+      padding: 56px var(--gutter) 64px;
+      min-height: auto;
+    }
+    .hero-visual { width: 130px; }
+
+    .eyebrow {
+      padding: 7px 18px 7px 14px;
+      margin-bottom: 28px;
+    }
+    .eyebrow-text { font-size: 10px; letter-spacing: 0.26em; }
+
+    .title { margin-bottom: 28px; }
+    .divider { margin-bottom: 24px; }
+    .lede { margin-bottom: 32px; }
+
+    .cta { padding: 16px 24px 16px 20px; font-size: 14px; }
+    .cta-area { gap: 18px; }
+
+    .ornament { padding: 28px var(--gutter); }
+    .ornament-line { max-width: 60px; }
+    .suit-row { gap: 12px; }
+
+    .quote-section { padding: 32px var(--gutter) 64px; }
+    .quote { margin-bottom: 36px; }
+
+    .bottom { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  /* Very narrow phones — CTA spans full width for easy tapping */
+  @media (max-width: 480px) {
+    :root { --gutter: 18px; }
+    .hero { padding-top: 48px; padding-bottom: 56px; }
+    .title { line-height: 1.02; }
+    .cta-area { align-items: stretch; }
+    .cta {
+      width: 100%;
+      justify-content: center;
+      padding: 18px 20px;
+    }
+    .quote { font-size: 22px; line-height: 1.32; }
+    .ornament-line { max-width: 40px; }
+  }
+
+  @media (max-width: 500px) {
+    .hero-visual { display: none; }
+  }
+
+  @media (max-width: 420px) {
+    .brand-long { display: none; }
+    .brand-short { display: inline; }
+  }
+  .brand-short { display: none; }
+
+  /* iPhone notch / dynamic island safe-area awareness */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    .top { padding-top: max(14px, env(safe-area-inset-top)); }
+    .bottom { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spade" viewBox="0 0 100 100">
+      <path d="M50 6 C30 26, 12 42, 12 60 C12 72, 22 80, 32 78 C40 76, 46 72, 48 66 L42 96 H58 L52 66 C54 72, 60 76, 68 78 C78 80, 88 72, 88 60 C88 42, 70 26, 50 6 Z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 100 100">
+      <path d="M50 88 C50 88, 10 64, 10 36 C10 22, 22 12, 35 12 C42 12, 47 15, 50 20 C53 15, 58 12, 65 12 C78 12, 90 22, 90 36 C90 64, 50 88, 50 88 Z"/>
+    </symbol>
+    <symbol id="diamond" viewBox="0 0 100 100">
+      <path d="M50 8 L84 50 L50 92 L16 50 Z"/>
+    </symbol>
+    <symbol id="club" viewBox="0 0 100 100">
+      <circle cx="50" cy="26" r="18"/>
+      <circle cx="28" cy="55" r="18"/>
+      <circle cx="72" cy="55" r="18"/>
+      <path d="M42 70 Q40 82 36 96 L64 96 Q60 82 58 70 Z"/>
+    </symbol>
+    <symbol id="telegram" viewBox="0 0 24 24">
+      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+    </symbol>
+    <symbol id="chip" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#c8334e"/>
+      <circle cx="12" cy="12" r="11" fill="none" stroke="#efe5c8" stroke-width="2" stroke-dasharray="3 1.6"/>
+      <circle cx="12" cy="12" r="5.5" fill="#efe5c8"/>
+      <circle cx="12" cy="12" r="2.4" fill="#c8334e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-left">
+    <span class="emblem" aria-hidden="true"><svg><use href="#spade"/></svg></span>
+    <span class="brand">
+      <span class="brand-long">Premium Poker Otağı</span>
+      <span class="brand-short">Покер-рум</span>
+    </span>
+  </div>
+  <div class="region">Azərbaycan</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-grid">
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-mark" aria-hidden="true"><svg><use href="#spade"/></svg></span>
+          <span class="eyebrow-text">Premium Poker Otağı</span>
+        </div>
+
+        <h1 class="title">
+          Oyna <em>ən yaxşı</em><br>Avropanın poker klubunda
+        </h1>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <p class="lede">
+          Etibarlı poker otağı <b>ən yaxşı bonuslarla</b>, <b>aktiv oyunçularla</b> и <b>sürətli girişlə</b>.
+        </p>
+
+        <div class="cta-area">
+          <a href="https://t.me/+yqsoAYWYqrM0Y2Yy" class="cta" target="_blank" rel="noopener noreferrer">
+            <span class="cta-icon" aria-hidden="true"><svg><use href="#telegram"/></svg></span>
+            <span>Telegram-a qoşul</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <div class="cta-note">
+            <span class="chip-indicator" aria-hidden="true">
+              <svg><use href="#chip"/></svg>
+            </span>
+            <span>Telegram vasitəsilə 1 dəqiqəyə başla</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ace of Spades playing card -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="ace-card" viewBox="0 0 280 392" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cardSheen" cx="32%" cy="20%" r="85%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="cardGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.1"/>
+            </linearGradient>
+            <linearGradient id="cardGleam" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="cardClip">
+              <rect x="4" y="4" width="272" height="384" rx="16"/>
+            </clipPath>
+          </defs>
+
+          <!-- Card body -->
+          <rect x="4" y="4" width="272" height="384" rx="16"
+                fill="#efe5c8" stroke="#d4a951" stroke-width="1.5"/>
+
+          <!-- Subtle inner border -->
+          <rect x="16" y="16" width="248" height="360" rx="10"
+                fill="none" stroke="#d4a951" stroke-width="0.6" stroke-opacity="0.5"/>
+
+          <!-- Gloss overlay -->
+          <rect x="4" y="4" width="272" height="384" rx="16" fill="url(#cardGloss)"/>
+          <rect x="4" y="4" width="272" height="384" rx="16" fill="url(#cardSheen)"/>
+
+          <!-- Top-left pip: A + small spade -->
+          <g transform="translate(30, 32)">
+            <text x="0" y="34"
+                  font-family="'Playfair Display', Georgia, serif"
+                  font-size="40" font-weight="500"
+                  fill="#0e0e10" letter-spacing="-1">A</text>
+            <use href="#spade" x="3" y="42" width="22" height="22" fill="#0e0e10"/>
+          </g>
+
+          <!-- Bottom-right pip: A + small spade (rotated 180) -->
+          <g transform="translate(250, 360) rotate(180)">
+            <text x="0" y="34"
+                  font-family="'Playfair Display', Georgia, serif"
+                  font-size="40" font-weight="500"
+                  fill="#0e0e10" letter-spacing="-1">A</text>
+            <use href="#spade" x="3" y="42" width="22" height="22" fill="#0e0e10"/>
+          </g>
+
+          <!-- Center large spade -->
+          <use href="#spade" x="75" y="130" width="130" height="130" fill="#0e0e10"/>
+
+          <!-- Animated gleam sweep (clipped to card) -->
+          <g clip-path="url(#cardClip)">
+            <rect class="card-gleam" x="-100" y="-50" width="180" height="500"
+                  fill="url(#cardGleam)" transform="rotate(20 140 196)"/>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Four-suit ornament divider -->
+  <div class="ornament" aria-hidden="true">
+    <span class="ornament-line"></span>
+    <span class="suit-row">
+      <span class="suit-icon suit-spade"><svg><use href="#spade"/></svg></span>
+      <span class="suit-icon suit-heart"><svg><use href="#heart"/></svg></span>
+      <span class="suit-icon suit-diamond"><svg><use href="#diamond"/></svg></span>
+      <span class="suit-icon suit-club"><svg><use href="#club"/></svg></span>
+    </span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <section class="quote-section">
+    <div class="quote-inner">
+      <blockquote class="quote">
+        <span class="quote-mark">«</span>Oyna честный покер с мгновенным доступом и полной поддержкой в Лучшем покерном клубе Европы.<span class="quote-mark">»</span>
+      </blockquote>
+      <a href="https://t.me/+yqsoAYWYqrM0Y2Yy" class="cta" target="_blank" rel="noopener noreferrer">
+        <span class="cta-icon" aria-hidden="true"><svg><use href="#telegram"/></svg></span>
+        <span>Telegram-a qoşul</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="bottom-brand">
+    <span class="emblem-sm" aria-hidden="true"><svg><use href="#spade"/></svg></span>
+    <span>Premium Poker Otağı</span>
+  </div>
+  <div class="bottom-region">Azərbaycan</div>
+</footer>
+
+<!-- Track CTA clicks as Lead events for Meta Pixel -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href*="t.me/"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
